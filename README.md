@@ -8,11 +8,11 @@ If you're learning the drums and struggle to read music notation you can turn a 
 
 ## Windows drag and drop
 
-**v0.2.0** adds `sheet_to_mp3.bat` to the v0.1.0 command-line converter.
+**v0.2.0** adds a Windows launcher to the v0.1.0 command-line converter.
 
 1. Install Python 3 for Windows. Download and extract the project ZIP, or pull the latest changes.
 2. Open a terminal in the project folder and run `py -3 -m pip install -r requirements.txt` once. This includes the `lameenc` MP3 encoder on Windows.
-3. Drag one or more PNG or JPG sheets onto **sheet_to_mp3.bat** in File Explorer. Keep the batch file beside `rhythm_to_mp3.py`.
+3. Drag one or more PNG or JPG sheets onto **rhythm_to_mp3.bat** in File Explorer. Keep the batch file beside `rhythm_to_mp3.py`.
 4. Enter a tempo for the whole batch, or press Enter for **80 BPM**.
 
 Dropping `Rolls.png` at 90 BPM creates these files beside the launcher.

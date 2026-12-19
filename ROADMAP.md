@@ -13,7 +13,7 @@ Status: **alpha**. Tested on four single-line rudiment sheets. Reliability comes
 
 ## Phase 1: Windows launcher (v0.2.0)
 
-- [x] Drop one or more images onto `sheet_to_mp3.bat` and prompt once for tempo
+- [x] Drop one or more images onto `rhythm_to_mp3.bat` and prompt once for tempo
 - [x] Save recordings in `mp3/` and review files in `mp3/checks/` and ignore both in Git
 - [x] Document Windows setup and show errors for missing dependencies or unreadable sheets
 - [x] Include `--version` and the current version in the README

@@ -11,7 +11,7 @@ echo Python 3 was not found. Install Python for Windows and follow the README se
 goto fail
 
 :usage
-echo Drag one or more sheet images onto sheet_to_mp3.bat in File Explorer.
+echo Drag one or more sheet images onto rhythm_to_mp3.bat in File Explorer.
 goto fail
 
 :venv

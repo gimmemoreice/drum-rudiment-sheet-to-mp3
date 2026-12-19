@@ -615,7 +615,7 @@ def drop_paths(folder, source, tempo):
 
 def drop_images(args, folder):
     if not args.drop:
-        sys.exit('Drag one or more image files onto sheet_to_mp3.bat.')
+        sys.exit('Drag one or more image files onto rhythm_to_mp3.bat.')
     try:
         args.tempo = prompt_tempo()
     except (EOFError, KeyboardInterrupt):
