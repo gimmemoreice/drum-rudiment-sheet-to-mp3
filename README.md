@@ -6,16 +6,40 @@ If you're learning the drums and struggle to read music notation you can turn a 
 > and mixed stem directions. New layouts and fonts can produce incorrect readings.
 > Check the overlay and listen before using a track for practice.
 
-## Install
+## Windows drag and drop
 
-    pip install -r requirements.txt
+**v0.2.0** adds `sheet_to_mp3.bat` to the v0.1.0 command-line converter.
 
-For MP3 output install [ffmpeg](https://ffmpeg.org) (Windows: `winget install ffmpeg`).
-The script can also use `lameenc`. If neither encoder is available, it saves a WAV.
-For example, if `practice.wav` already exists when you request `practice.mp3`,
-the fallback uses `practice_1.wav`, then `practice_2.wav`, and so on.
+1. Install Python 3 for Windows. Download and extract the project ZIP, or pull the latest changes.
+2. Open a terminal in the project folder and run `py -3 -m pip install -r requirements.txt` once. This includes the `lameenc` MP3 encoder on Windows.
+3. Drag one or more PNG or JPG sheets onto **sheet_to_mp3.bat** in File Explorer. Keep the batch file beside `rhythm_to_mp3.py`.
+4. Enter a tempo for the whole batch, or press Enter for **80 BPM**.
 
-## Use
+Dropping `Rolls.png` at 90 BPM creates these files beside the launcher.
+
+    mp3/
+        Rolls_90bpm.mp3
+        checks/
+            Rolls_90bpm_check.png
+            Rolls_90bpm.txt
+
+Each recording starts with four clicks and plays each pattern twice. Check the overlay
+against your sheet before practicing. Repeat conversions add `_2`, `_3`, and so on.
+Git ignores the entire `mp3/` folder.
+
+If you use a project virtual environment, install the requirements with
+`.venv\Scripts\python.exe -m pip install -r requirements.txt` instead.
+The launcher tries that interpreter first, then `py -3`, then `python`.
+
+## Command-line setup
+
+    python -m pip install -r requirements.txt
+
+The converter uses [FFmpeg](https://ffmpeg.org) when available. On other platforms
+you can install it or run `python -m pip install lameenc`. If neither encoder is
+available, the converter saves a WAV and prints its location.
+
+## Command-line use
 
     python rhythm_to_mp3.py sheet.png --click --sticking -t 80
 
@@ -23,6 +47,7 @@ Creates `sheet_80bpm.mp3`: one 4-click count-in, then every pattern twice, back 
 
 | Option | Meaning |
 |---|---|
+| `--version` | print the converter version |
 | `-t 70` | tempo in BPM (default 80) |
 | `-r 4` | repeats per pattern (default 2) |
 | `-p 3 6` | only these patterns |

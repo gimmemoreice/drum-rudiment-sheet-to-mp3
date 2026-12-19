@@ -32,6 +32,8 @@ import argparse, math, random, shutil, struct, subprocess, sys, tempfile, wave, 
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+VERSION = '0.2.0'
+IMAGE_EXTENSIONS = ('.png', '.jpg', '.jpeg', '.bmp', '.gif', '.webp', '.tif', '.tiff')
 SR = 44100
 VAL = {'w': 4.0, 'h': 2.0, 'q': 1.0, 'e': 0.5, 's': 0.25, 't': 0.125}   # in quarter-note beats
 TYPE = {'whole': 4.0, 'half': 2.0, 'quarter': 1.0, 'eighth': 0.5, '16th': 0.25, '32nd': 0.125}
@@ -341,7 +343,7 @@ def read_image(path, zoom=None, debug_path=None, beats=4.0):
         from PIL import Image, ImageDraw
         import numpy as np
     except ImportError:
-        sys.exit('Image input needs:  pip install pillow numpy')
+        sys.exit(f'Install image support with "{sys.executable}" -m pip install pillow numpy')
     im = Image.open(path).convert('L')
     if zoom is None:
         ink = np.asarray(im) < 180
@@ -549,7 +551,7 @@ def to_mp3(wav, mp3):
             pcm = w.readframes(w.getnframes())
         enc = lameenc.Encoder(); enc.set_bit_rate(192); enc.set_in_sample_rate(SR)
         enc.set_channels(1); enc.set_quality(2)
-        open(mp3, 'wb').write(enc.encode(pcm) + enc.flush())
+        Path(mp3).write_bytes(enc.encode(pcm) + enc.flush())
         return True
     except ImportError:
         return False
@@ -585,9 +587,73 @@ def write_audio(out, samples):
         print('No MP3 encoder found (install ffmpeg, or: pip install lameenc).')
         print('Wrote WAV instead:', fallback)
 
+def prompt_tempo():
+    while True:
+        value = input('Tempo in BPM [80]: ').strip() or '80'
+        try:
+            tempo = float(value)
+            if math.isfinite(tempo) and tempo >= 1:
+                return tempo
+        except ValueError:
+            pass
+        print('Enter a tempo of at least 1 BPM, or press Enter for 80.')
+
+
+def drop_paths(folder, source, tempo):
+    # Keep each recording and its review files together, including on repeat runs.
+    base = f'{source.stem}_{tempo:g}bpm'
+    index = 1
+    while True:
+        name = base if index == 1 else f'{base}_{index}'
+        audio = folder / (name + '.mp3')
+        overlay = folder / 'checks' / (name + '_check.png')
+        notes = folder / 'checks' / (name + '.txt')
+        if not any(p.exists() for p in (audio, overlay, notes)):
+            return audio, overlay, notes
+        index += 1
+
+
+def drop_images(args, folder):
+    if not args.drop:
+        sys.exit('Drag one or more image files onto sheet_to_mp3.bat.')
+    try:
+        args.tempo = prompt_tempo()
+    except (EOFError, KeyboardInterrupt):
+        sys.exit('Cancelled.')
+    try:
+        (folder / 'checks').mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        sys.exit(f'Cannot create the output folder: {exc}')
+
+    failed = 0
+    for filename in args.drop:
+        source = Path(filename)
+        job = argparse.Namespace(**vars(args))
+        try:
+            if source.suffix.lower() not in IMAGE_EXTENSIONS or not source.is_file():
+                raise ValueError('Choose an existing sheet image, such as a PNG or JPG.')
+            audio, overlay, notes = drop_paths(folder, source, args.tempo)
+            job.input = str(source)
+            job.output = str(audio)
+            job.debug_image = str(overlay)
+            job.save_txt = str(notes)
+            print(f'Reading {source.name} at {args.tempo:g} BPM...')
+            convert(job)
+        except (OSError, ValueError, subprocess.CalledProcessError, SystemExit) as exc:
+            print(f'Could not convert {source.name}: {exc}', file=sys.stderr)
+            failed += 1
+    print(f'Output folder: {folder}')
+    if failed:
+        sys.exit(f'{failed} of {len(args.drop)} files failed.')
+
+
 def main():
     ap = argparse.ArgumentParser(description='Rhythm sheet -> audio', formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
-    ap.add_argument('input')
+    ap.add_argument('--version', action='version', version=f'%(prog)s {VERSION}')
+    source = ap.add_mutually_exclusive_group(required=True)
+    source.add_argument('input', nargs='?')
+    source.add_argument('--drop', nargs='*', metavar='IMAGE',
+                        help='prompt once for tempo and save dropped images as audio in mp3/')
     ap.add_argument('-o', '--output', help='output file (.mp3 or .wav)')
     ap.add_argument('-t', '--tempo', type=float, default=80, help='quarter-note BPM (default 80)')
     ap.add_argument('-r', '--repeats', type=int, default=2, help='times each pattern is played (default 2)')
@@ -602,9 +668,15 @@ def main():
     ap.add_argument('--save-musicxml', help='(image input) save the detected rhythm as MusicXML for MuseScore')
     ap.add_argument('--gap', type=float, default=0.0, help='seconds of silence between patterns (default 0 = continuous)')
     a = ap.parse_args()
+    if a.drop is not None:
+        drop_images(a, Path(__file__).resolve().parent / 'mp3')
+    else:
+        convert(a)
 
+
+def convert(a):
     ext = os.path.splitext(a.input)[1].lower()
-    if ext in ('.png', '.jpg', '.jpeg', '.bmp', '.gif', '.webp', '.tif', '.tiff'):
+    if ext in IMAGE_EXTENSIONS:
         raw = read_image(a.input, a.zoom, a.debug_image, a.beats)
         if a.save_txt:
             Path(a.save_txt).write_text(pats_to_text(raw), encoding='utf-8')

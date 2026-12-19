@@ -1,2 +1,3 @@
 pillow
 numpy
+lameenc; sys_platform == "win32"

@@ -11,12 +11,12 @@ Status: **alpha**. Tested on four single-line rudiment sheets. Reliability comes
 - [x] BPM in the output filename
 - [x] GitHub repo with README, `.gitignore`, requirements
 
-## Phase 1: Convenience (quick wins)
+## Phase 1: Windows launcher (v0.2.0)
 
-- [ ] **Drag-and-drop `.bat`**: drop one or more PNGs on it, enter a tempo, get MP3 + `_check.png` + `.txt`
-- [ ] Add `sheet_to_mp3.bat` to the repo and document it in the README
-- [ ] Friendly error messages (missing ffmpeg, missing pillow/numpy, no staff found)
-- [ ] `--version` flag and a version number in the README
+- [x] Drop one or more images onto `sheet_to_mp3.bat` and prompt once for tempo
+- [x] Save recordings in `mp3/` and review files in `mp3/checks/` and ignore both in Git
+- [x] Document Windows setup and show errors for missing dependencies or unreadable sheets
+- [x] Include `--version` and the current version in the README
 
 ## Phase 2: Practice features
 
@@ -59,7 +59,7 @@ Status: **alpha**. Tested on four single-line rudiment sheets. Reliability comes
 - [ ] Split `rhythm_to_mp3.py` into modules (reader, synth, CLI) once it grows
 - [ ] GitHub Actions: run tests on each pull request
 - [ ] Issue templates asking for a sample sheet when something is misread
-- [ ] Tag releases (`v0.1.0`, ...) and write short release notes
+- [x] Tag the command-line converter (`v0.1.0`) and Windows launcher (`v0.2.0`)
 
 ## Ideas parking lot
 

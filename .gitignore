@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 
 # generated audio
+/mp3/
 *.mp3
 *.wav
 
