@@ -23,13 +23,34 @@ Dropping `Rolls.png` at 90 BPM creates these files beside the launcher.
             Rolls_90bpm_check.png
             Rolls_90bpm.txt
 
-Each recording starts with four clicks and plays each pattern twice. Check the overlay
-against your sheet before practicing. Repeat conversions add `_2`, `_3`, and so on.
+Check the overlay against your sheet before practicing. Repeat conversions add `_2`, `_3`, and so on.
 Git ignores the entire `mp3/` folder.
 
 If you use a project virtual environment, install the requirements with
 `.venv\Scripts\python.exe -m pip install -r requirements.txt` instead.
 The launcher tries that interpreter first, then `py -3`, then `python`.
+
+### Default settings
+
+When you use `rhythm_to_mp3.bat`, the launcher asks only for the tempo.
+
+| Setting | Default |
+|---|---|
+| Tempo | 80 BPM if you press Enter |
+| Repeats per pattern | 2 |
+| Patterns | All, in sheet order |
+| Count-in | Four clicks at the start of each recording |
+| Metronome | Off after the count-in |
+| Sticking | **On** — different pitches and volumes for the two hands |
+| Gap between patterns | 0 seconds |
+| Image scaling | Automatic |
+| Debug overlay | On, saved in `mp3/checks/` |
+| Editable text export | On, saved in `mp3/checks/` |
+| MusicXML export | Off |
+| Output folder | `mp3/` beside the launcher |
+
+To change these settings, use the [command line](#command-line-use).
+For the same sound on both hands, run `python rhythm_to_mp3.py sheet.png` without `--sticking`.
 
 ## Command-line setup
 
@@ -52,7 +73,7 @@ Creates `sheet_80bpm.mp3`: one 4-click count-in, then every pattern twice, back 
 | `-r 4` | repeats per pattern (default 2) |
 | `-p 3 6` | only these patterns |
 | `--click` | metronome click on every beat |
-| `--sticking` | alternate pitch for the two hands |
+| `--sticking` | use different pitches and volumes for the two hands (off by default on the command line) |
 | `--gap 1` | seconds of silence between patterns |
 | `--no-count-in` | skip the count-in |
 | `--zoom 2` | override automatic scaling (use `--zoom 1` for original size) |
