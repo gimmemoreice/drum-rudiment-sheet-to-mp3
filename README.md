@@ -2,13 +2,15 @@
 
 If you're learning the drums and struggle to read music notation you can turn a **single-line drum rudiment sheet (PNG)** into audio so you can hear the rhythm. Also reads MusicXML and a simple text notation.
 
-> **Alpha**. Tested only with four single-line rudiment sheets, including buzz rolls
+> **[v0.3.0](ROADMAP.md#versioning) · Alpha**. Tested only with four single-line rudiment sheets, including buzz rolls
 > and mixed stem directions. New layouts and fonts can produce incorrect readings.
 > Check the overlay and listen before using a track for practice.
 
 ## Windows drag and drop
 
-**v0.2.0** adds a Windows launcher to the v0.1.0 command-line converter.
+Upgrading from v0.2.0? The launcher is now called `rhythm_to_mp3.bat` and
+plays the two hands at different pitches and volumes by default. Update any
+shortcuts that point to `sheet_to_mp3.bat`.
 
 1. Install Python 3 for Windows. Download and extract the project ZIP, or pull the latest changes.
 2. Open a terminal in the project folder and run `py -3 -m pip install -r requirements.txt` once. This includes the `lameenc` MP3 encoder on Windows.

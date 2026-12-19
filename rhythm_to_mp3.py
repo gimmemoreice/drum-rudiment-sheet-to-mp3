@@ -32,7 +32,7 @@ import argparse, math, random, shutil, struct, subprocess, sys, tempfile, wave, 
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-VERSION = '0.2.0'
+VERSION = '0.3.0'
 IMAGE_EXTENSIONS = ('.png', '.jpg', '.jpeg', '.bmp', '.gif', '.webp', '.tif', '.tiff')
 SR = 44100
 VAL = {'w': 4.0, 'h': 2.0, 'q': 1.0, 'e': 0.5, 's': 0.25, 't': 0.125}   # in quarter-note beats

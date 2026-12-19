@@ -1,6 +1,25 @@
 # Roadmap: rhythm-to-mp3
 
 Status: **alpha**. Tested on four single-line rudiment sheets. Reliability comes before new features.
+
+## Versioning
+
+During alpha, we use Git tags in the form `v0.MINOR.PATCH`.
+
+- Increase **MINOR** for features or changes to existing workflows and reset **PATCH** to zero.
+- Increase **PATCH** for compatible fixes, including recognition corrections.
+- Documentation and test changes alone do not need a tag.
+- Reserve `v1.0.0` for a stable conversion workflow and command-line interface.
+
+Before tagging, run the tests and check that `python rhythm_to_mp3.py --version`
+matches the README and the tag number. Keep published tags fixed.
+
+| Tag | What changed |
+|---|---|
+| `v0.3.0` | Renamed the launcher to `rhythm_to_mp3.bat` and enabled sticking by default for drag and drop. |
+| `v0.2.0` | Added the Windows launcher, tempo prompt and `mp3/` output folder. |
+| `v0.1.0` | Tagged the original command-line converter. |
+
 ## Phase 0: Proof of concept
 
 - [x] Read single-line drum notation from a PNG (note values via beams, stub beams, rests, hand position)
