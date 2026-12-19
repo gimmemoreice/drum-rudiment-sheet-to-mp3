@@ -1,11 +1,10 @@
 # Snare Music Sheet to MP3
 
-> **Alpha**. Tested with four single-line rudiment sheets, including buzz rolls
+If you're learning the drums and struggle to read music notation you can turn "single-line drum rudiment sheets (PNG)" into audio so you can hear the rhythm. Also reads MusicXML and a simple text notation.
+
+> **Alpha**. Tested only with four single-line rudiment sheets, including buzz rolls
 > and mixed stem directions. New layouts and fonts can produce incorrect readings.
 > Check the overlay and listen before using a track for practice.
-
-Turn single-line drum rudiment sheets (PNG) into audio so you can hear the rhythm.
-Also reads MusicXML and a simple text notation.
 
 ## Install
 
