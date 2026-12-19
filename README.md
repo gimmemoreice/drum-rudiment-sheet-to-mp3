@@ -1,4 +1,4 @@
-# Snare Music Sheet to MP3
+# Drum Rudiment Music Sheet to MP3
 
 If you're learning the drums and struggle to read music notation you can turn "single-line drum rudiment sheets (PNG)" into audio so you can hear the rhythm. Also reads MusicXML and a simple text notation.
 
