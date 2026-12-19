@@ -1,6 +1,6 @@
 # Drum Rudiment Music Sheet to MP3
 
-If you're learning the drums and struggle to read music notation you can turn a "single-line drum rudiment sheet (PNG)" into audio so you can hear the rhythm. Also reads MusicXML and a simple text notation.
+If you're learning the drums and struggle to read music notation you can turn a **single-line drum rudiment sheet (PNG)** into audio so you can hear the rhythm. Also reads MusicXML and a simple text notation.
 
 > **Alpha**. Tested only with four single-line rudiment sheets, including buzz rolls
 > and mixed stem directions. New layouts and fonts can produce incorrect readings.
