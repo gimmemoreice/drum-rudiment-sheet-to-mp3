@@ -13,7 +13,9 @@ Also reads MusicXML and a simple text notation.
     pip install -r requirements.txt
 
 For MP3 output install [ffmpeg](https://ffmpeg.org) (Windows: `winget install ffmpeg`).
-Without it you get a `.wav`.
+The script can also use `lameenc`. If neither encoder is available, it saves a WAV.
+For example, if `practice.wav` already exists when you request `practice.mp3`,
+the fallback uses `practice_1.wav`, then `practice_2.wav`, and so on.
 
 ## Use
 

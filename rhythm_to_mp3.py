@@ -27,7 +27,7 @@ Examples:
   python rhythm_to_mp3.py sheet.musicxml -p 3 6 --sticking
 MP3 encoding needs ffmpeg on PATH (or: pip install lameenc). Otherwise you get a .wav.
 """
-import argparse, math, random, shutil, struct, subprocess, sys, wave, os
+import argparse, math, random, shutil, struct, subprocess, sys, tempfile, wave, os
 import xml.etree.ElementTree as ET
 
 SR = 44100
@@ -84,7 +84,8 @@ def parse_musicxml(path):
             if n.find('chord') is not None:
                 continue
             dur = n.find('duration')
-            beats = int(dur.text) / divisions if dur is not None else TYPE.get(n.findtext('type'), 1.0)
+            # Older exports used fractional divisions for 32nd notes.
+            beats = float(dur.text) / divisions if dur is not None else TYPE.get(n.findtext('type'), 1.0)
             ds = n.findtext('unpitched/display-step')
             cur[1].append((n.find('rest') is not None, beats, {'G': 0, 'C': 1}.get(ds)))
         if back:
@@ -272,7 +273,9 @@ def pats_to_text(pats, beats=4.0):
     return '\n'.join(lines) + '\n'
 
 def pats_to_musicxml(pats, path):
-    T = {1.0: ('quarter', 4), 0.5: ('eighth', 2), 0.25: ('16th', 1), 0.125: ('32nd', 0.5)}
+    # Eight divisions per quarter keep every supported duration integral.
+    divisions = 8
+    T = {1.0: 'quarter', 0.5: 'eighth', 0.25: '16th', 0.125: '32nd'}
     out = ['<?xml version="1.0" encoding="UTF-8"?><score-partwise version="3.1"><part-list><score-part id="P1">'
            '<part-name>Rhythm</part-name></score-part></part-list><part id="P1">']
     mn = 0
@@ -284,12 +287,13 @@ def pats_to_musicxml(pats, path):
             if k == 0:
                 s += '<print new-system="yes"/>'
                 if mn == 1:
-                    s += ('<attributes><divisions>4</divisions><time><beats>4</beats><beat-type>4</beat-type></time>'
+                    s += (f'<attributes><divisions>{divisions}</divisions><time><beats>4</beats><beat-type>4</beat-type></time>'
                           '<clef><sign>percussion</sign></clef><staff-details><staff-lines>1</staff-lines></staff-details></attributes>')
                 s += f'<direction placement="above"><direction-type><rehearsal>{label}</rehearsal></direction-type></direction>'
                 s += '<barline location="left"><repeat direction="forward"/></barline>'
             for rest, d, h in events[i:i + c]:
-                ty, du = T.get(d, T[1.0])
+                ty = T[d]
+                du = int(d * divisions)
                 if rest:
                     s += f'<note><rest/><duration>{du:g}</duration><voice>1</voice><type>{ty}</type></note>'
                 else:
@@ -301,7 +305,8 @@ def pats_to_musicxml(pats, path):
                 s += '<barline location="right"><repeat direction="backward"/></barline>'
             out.append(s + '</measure>')
     out.append('</part></score-partwise>')
-    open(path, 'w', encoding='utf-8').write(''.join(out))
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(''.join(out))
 
 # ---------- synthesis ----------
 def snare(gain=1.0, pitch=190.0):
@@ -377,6 +382,37 @@ def to_mp3(wav, mp3):
     except ImportError:
         return False
 
+def write_audio(out, samples):
+    stem = os.path.splitext(out)[0]
+    if not out.lower().endswith('.mp3'):
+        wav = stem + '.wav'
+        write_wav(wav, samples)
+        print('Wrote', wav)
+        return
+
+    # The encoder's input must never share a path with a user's recording.
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = os.path.join(tmp, 'input.wav')
+        write_wav(wav, samples)
+        if to_mp3(wav, out):
+            print('Wrote', out)
+            return
+
+        # Without an encoder, create a new WAV even if the default name is taken.
+        fallback = stem + '.wav'
+        index = 1
+        while True:
+            try:
+                target = open(fallback, 'xb')
+                break
+            except FileExistsError:
+                fallback = f'{stem}_{index}.wav'
+                index += 1
+        with target, open(wav, 'rb') as source:
+            shutil.copyfileobj(source, target)
+        print('No MP3 encoder found (install ffmpeg, or: pip install lameenc).')
+        print('Wrote WAV instead:', fallback)
+
 def main():
     ap = argparse.ArgumentParser(description='Rhythm sheet -> audio', formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     ap.add_argument('input')
@@ -416,16 +452,7 @@ def main():
     audio = render(pats, a.tempo, a.repeats, not a.no_count_in, a.click, a.sticking, a.gap)
     bpm_txt = f'{a.tempo:g}'
     out = a.output or f'{os.path.splitext(a.input)[0]}_{bpm_txt}bpm.mp3'
-    wav = os.path.splitext(out)[0] + '.wav'
-    write_wav(wav, audio)
-    if out.lower().endswith('.mp3'):
-        if to_mp3(wav, out):
-            os.remove(wav); print('Wrote', out)
-        else:
-            print('No MP3 encoder found (install ffmpeg, or: pip install lameenc).')
-            print('Wrote WAV instead:', wav)
-    else:
-        print('Wrote', wav)
+    write_audio(out, audio)
 
 if __name__ == '__main__':
     main()
