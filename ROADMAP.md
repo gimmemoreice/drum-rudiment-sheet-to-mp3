@@ -1,6 +1,6 @@
 # Roadmap: rhythm-to-mp3
 
-Status: **alpha**. Only tested on one sheet. Reliability comes before new features.
+Status: **alpha**. Tested on four single-line rudiment sheets. Reliability comes before new features.
 ## Phase 0: Proof of concept
 
 - [x] Read single-line drum notation from a PNG (note values via beams, stub beams, rests, hand position)
@@ -30,12 +30,14 @@ Status: **alpha**. Only tested on one sheet. Reliability comes before new featur
 ## Phase 3: Reliability (the weak point)
 
 - [ ] Collect more test sheets (your own made-up sheets, so no copyright issues) in `examples/`
-- [ ] Auto-scale: measure beam thickness and stem length instead of needing `--zoom`
+- [x] Estimate image scale from stem lengths and compare contrast thresholds
 - [ ] Per-measure confidence: flag measures that look suspicious in the overlay
-- [ ] Handle dotted notes, triplets, half/whole notes and ties
+- [x] Read half notes, flagged eighths, Z buzz rolls and ties between buzz notes
+- [ ] Handle dotted notes, triplets, whole notes and other ties
 - [ ] Handle other time signatures (read from the sheet or `--beats`)
 - [ ] Tolerate photos and slightly rotated or noisy scans (deskew, threshold tuning)
-- [ ] Regression tests: sample image + expected `.txt`, run with `pytest`
+- [x] Test synthetic notation, playback and exports with `python -m unittest discover`
+- [ ] Add full-page fixtures with expected transcriptions
 
 ## Phase 4: Sound quality and export
 
