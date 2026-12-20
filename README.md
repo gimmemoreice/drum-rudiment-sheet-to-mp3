@@ -1,23 +1,32 @@
 # Drum Rudiment Music Sheet to MP3
 
-If you're learning the drums and struggle to read music notation you can turn a **single-line drum rudiment sheet (PNG)** into audio so you can hear the rhythm. Also reads MusicXML and a simple text notation.
+Turn a **single-line drum rudiment sheet** into an MP3 so you can hear the rhythm
+and practice along at your own tempo. On Windows, drag a PNG or JPG onto the
+launcher. The [command line](#command-line-setup) also accepts MusicXML and text files.
 
-> **[v0.3.0](ROADMAP.md#versioning) · Alpha**. Tested only with four single-line rudiment sheets, including buzz rolls
-> and mixed stem directions. New layouts and fonts can produce incorrect readings.
-> Check the overlay and listen before using a track for practice.
+> **[v0.3.0](ROADMAP.md#versioning) · Alpha**. The reader has been tested on four sheets.
+> Check the marked-up image against your sheet before practicing, especially with unfamiliar fonts or layouts.
 
 ## Windows drag and drop
 
-Upgrading from v0.2.0? The launcher is now called `rhythm_to_mp3.bat` and
-plays the two hands at different pitches and volumes by default. Update any
-shortcuts that point to `sheet_to_mp3.bat`.
+### One-time setup
 
-1. Install Python 3 for Windows. Download and extract the project ZIP, or pull the latest changes.
-2. Open a terminal in the project folder and run `py -3 -m pip install -r requirements.txt` once. This includes the `lameenc` MP3 encoder on Windows.
-3. Drag one or more PNG or JPG sheets onto **rhythm_to_mp3.bat** in File Explorer. Keep the batch file beside `rhythm_to_mp3.py`.
-4. Enter a tempo for the whole batch, or press Enter for **80 BPM**.
+1. Install [Python 3 for Windows](https://www.python.org/downloads/windows/).
+2. [Download the project ZIP](https://github.com/gimmemoreice/drum-rudiment-sheet-to-mp3/archive/refs/heads/main.zip) and select **Extract All** in File Explorer.
+3. Open the extracted folder containing `rhythm_to_mp3.bat` and `requirements.txt`. Type `cmd` in the File Explorer address bar and press Enter.
+4. Run the following command to install the image reader and MP3 encoder.
 
-Dropping `Rolls.png` at 90 BPM creates these files beside the launcher.
+   ```bat
+   py -3 -m pip install -r requirements.txt
+   ```
+
+### Make your first MP3
+
+1. Drag one or more PNG or JPG sheets onto **`rhythm_to_mp3.bat`** in File Explorer.
+2. Type a tempo in beats per minute and press Enter, or just press Enter for **80 BPM**. The tempo applies to all the sheets you dropped.
+3. Open the **`mp3`** folder beside the launcher and play your recording.
+
+For example, dropping `Rolls.png` at 90 BPM creates these files.
 
     mp3/
         Rolls_90bpm.mp3
@@ -25,12 +34,16 @@ Dropping `Rolls.png` at 90 BPM creates these files beside the launcher.
             Rolls_90bpm_check.png
             Rolls_90bpm.txt
 
-Check the overlay against your sheet before practicing. Repeat conversions add `_2`, `_3`, and so on.
-Git ignores the entire `mp3/` folder.
+The image in `checks/` shows what the reader detected. If you spot a mistake,
+edit the matching text file and [convert it from the command line](#command-line-use).
+Repeat conversions add `_2`, `_3`, and so on. Git ignores the entire `mp3/` folder.
 
-If you use a project virtual environment, install the requirements with
-`.venv\Scripts\python.exe -m pip install -r requirements.txt` instead.
-The launcher tries that interpreter first, then `py -3`, then `python`.
+**No sheet handy?** Run this command in the same terminal to hear two sample patterns.
+It saves `practice.mp3` in the project folder.
+
+```bat
+py -3 rhythm_to_mp3.py examples/example.txt --sticking -o practice.mp3
+```
 
 ### Default settings
 
@@ -56,17 +69,26 @@ For the same sound on both hands, run `python rhythm_to_mp3.py sheet.png` withou
 
 ## Command-line setup
 
+From the extracted project folder, install the dependencies with Python 3.
+
     python -m pip install -r requirements.txt
 
-The converter uses [FFmpeg](https://ffmpeg.org) when available. On other platforms
-you can install it or run `python -m pip install lameenc`. If neither encoder is
-available, the converter saves a WAV and prints its location.
+On Windows, this command also installs `lameenc`. On macOS or Linux, install
+[FFmpeg](https://ffmpeg.org) or run `python -m pip install lameenc`. If neither
+encoder is available, the converter saves a WAV and prints its location.
+
+If you use a virtual environment on Windows, the launcher looks for
+`.venv\Scripts\python.exe` in the project folder first, then `py -3`, then `python`.
 
 ## Command-line use
 
     python rhythm_to_mp3.py sheet.png --click --sticking -t 80
 
-Creates `sheet_80bpm.mp3`: one 4-click count-in, then every pattern twice, back to back.
+This creates `sheet_80bpm.mp3` with a four-click count-in and two repeats per pattern.
+
+To hear a corrected text file from the Windows example, run the following command.
+
+    py -3 rhythm_to_mp3.py mp3/checks/Rolls_90bpm.txt --sticking -t 90 -o mp3/Rolls_corrected.mp3
 
 | Option | Meaning |
 |---|---|
