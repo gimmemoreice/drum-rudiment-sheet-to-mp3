@@ -42,7 +42,7 @@ Repeat conversions add `_2`, `_3`, and so on. Git ignores the entire `mp3/` fold
 It saves `practice.mp3` in the project folder.
 
 ```bat
-py -3 rhythm_to_mp3.py examples/example.txt --sticking -o practice.mp3
+py -3 rhythm_to_mp3.py examples/example.txt --click --sticking -o practice.mp3
 ```
 
 ### Default settings
@@ -55,7 +55,7 @@ When you use `rhythm_to_mp3.bat`, the launcher asks only for the tempo.
 | Repeats per pattern | 2 |
 | Patterns | All, in sheet order |
 | Count-in | Four clicks at the start of each recording |
-| Metronome | Off after the count-in |
+| Metronome | **On** — a click on every beat after the four-click count-in |
 | Sticking | **On** — different pitches and volumes for the two hands |
 | Gap between patterns | 0 seconds |
 | Image scaling | Automatic |
@@ -65,7 +65,7 @@ When you use `rhythm_to_mp3.bat`, the launcher asks only for the tempo.
 | Output folder | `mp3/` beside the launcher |
 
 To change these settings, use the [command line](#command-line-use).
-For the same sound on both hands, run `python rhythm_to_mp3.py sheet.png` without `--sticking`.
+Omit `--click` to keep just the count-in, or omit `--sticking` for the same sound on both hands.
 
 ## Command-line setup
 
@@ -88,7 +88,7 @@ This creates `sheet_80bpm.mp3` with a four-click count-in and two repeats per pa
 
 To hear a corrected text file from the Windows example, run the following command.
 
-    py -3 rhythm_to_mp3.py mp3/checks/Rolls_90bpm.txt --sticking -t 90 -o mp3/Rolls_corrected.mp3
+    py -3 rhythm_to_mp3.py mp3/checks/Rolls_90bpm.txt --click --sticking -t 90 -o mp3/Rolls_corrected.mp3
 
 | Option | Meaning |
 |---|---|
@@ -96,7 +96,7 @@ To hear a corrected text file from the Windows example, run the following comman
 | `-t 70` | tempo in BPM (default 80) |
 | `-r 4` | repeats per pattern (default 2) |
 | `-p 3 6` | only these patterns |
-| `--click` | metronome click on every beat |
+| `--click` | add a click on every beat (off by default on the command line) |
 | `--sticking` | use different pitches and volumes for the two hands (off by default on the command line) |
 | `--gap 1` | seconds of silence between patterns |
 | `--no-count-in` | skip the count-in |

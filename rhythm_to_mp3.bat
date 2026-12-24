@@ -15,15 +15,15 @@ echo Drag one or more sheet images onto rhythm_to_mp3.bat in File Explorer.
 goto fail
 
 :venv
-"%~dp0.venv\Scripts\python.exe" "%~dp0rhythm_to_mp3.py" --sticking --drop %*
+"%~dp0.venv\Scripts\python.exe" "%~dp0rhythm_to_mp3.py" --click --sticking --drop %*
 goto done
 
 :launcher
-py -3 "%~dp0rhythm_to_mp3.py" --sticking --drop %*
+py -3 "%~dp0rhythm_to_mp3.py" --click --sticking --drop %*
 goto done
 
 :python
-python "%~dp0rhythm_to_mp3.py" --sticking --drop %*
+python "%~dp0rhythm_to_mp3.py" --click --sticking --drop %*
 
 :done
 if errorlevel 1 goto fail
